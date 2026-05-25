@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIRA — Mandiran AI Brain</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="starfield" id="starfield"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-orb"></div>
+        <div class="logo-text">
+          <span class="logo-name">MIRA</span>
+          <span class="logo-sub">Mandiran Intelligence &amp; Response Assistant</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="clearBtn" title="Clear conversation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main area -->
+    <main class="main">
+      <!-- Brain Visualizer -->
+      <div class="brain-container">
+        <div class="brain-ring brain-ring-3"></div>
+        <div class="brain-ring brain-ring-2"></div>
+        <div class="brain-ring brain-ring-1"></div>
+        <div class="brain-core" id="brainCore">
+          <div class="brain-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2a4 4 0 0 1 4 4c0 .34-.04.67-.1 1A4 4 0 0 1 20 11a4 4 0 0 1-1.5 3.12A3 3 0 0 1 17 20H7a3 3 0 0 1-1.5-5.88A4 4 0 0 1 4 11a4 4 0 0 1 4.1-4A4 4 0 0 1 12 2z"/>
+              <line x1="12" y1="7" x2="12" y2="13"/>
+              <line x1="9" y1="10" x2="15" y2="10"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Waveform bars -->
+        <div class="waveform" id="waveform">
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="status-bar">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-text" id="statusText">Say something or type below</span>
+      </div>
+
+      <!-- Transcript / live text -->
+      <div class="transcript-box" id="transcriptBox">
+        <span class="transcript-placeholder" id="transcriptPlaceholder">Listening...</span>
+        <span class="transcript-live" id="transcriptLive"></span>
+      </div>
+
+      <!-- Conversation feed -->
+      <div class="conversation" id="conversation">
+        <div class="message assistant-message">
+          <div class="message-avatar">M</div>
+          <div class="message-bubble">
+            <p>Hello! I'm MIRA, your voice-controlled AI travel brain. I handle all AI access for Mandiran Travel. Ask me anything — destinations, itineraries, flights, hotels, or just say <em>"Plan a trip to Bali"</em> to get started.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <footer class="controls">
+      <div class="input-row">
+        <input
+          type="text"
+          class="text-input"
+          id="textInput"
+          placeholder="Type a message or use voice..."
+          autocomplete="off"
+        />
+        <button class="btn-send" id="sendBtn" title="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+      <div class="voice-row">
+        <button class="mic-btn" id="micBtn">
+          <div class="mic-ring"></div>
+          <svg class="mic-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+          <span class="mic-label" id="micLabel">Hold to Speak</span>
+        </button>
+
+        <div class="voice-options">
+          <label class="toggle-label">
+            <input type="checkbox" id="autoSpeak" checked />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span>Auto-speak</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="continuousMode" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span>Continuous</span>
+          </label>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Speaking indicator -->
+  <div class="speaking-indicator" id="speakingIndicator">
+    <div class="speaking-dot"></div>
+    <div class="speaking-dot"></div>
+    <div class="speaking-dot"></div>
+    <span>MIRA is speaking...</span>
+    <button class="stop-speech-btn" id="stopSpeechBtn">Stop</button>
+  </div>
+
+  <script src="/js/voice-brain.js"></script>
+</body>
+</html>
