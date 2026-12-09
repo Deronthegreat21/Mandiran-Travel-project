@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandiran Travel — Journeys worth remembering</title>
+  <meta name="description" content="Mandiran Travel plans tailor-made trips, curated tour packages and stress-free bookings around the world.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container">
+      <a href="#top" class="logo"><span class="logo-mark">M</span> Mandiran<span class="logo-accent">Travel</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#why">Why us</a></li>
+        <li><a href="planner.html">Trip planner</a></li>
+        <li><a href="#book" class="btn btn-small">Book now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Tailor-made trips since day one</p>
+        <h1>Journeys worth<br>remembering.</h1>
+        <p class="lead">From sunrise over ancient temples to quiet beaches at the end of the world, we plan every detail so you can simply go.</p>
+        <form class="search-card" id="search-form">
+          <label>Where to?
+            <input type="text" id="search-dest" placeholder="Try “Bali” or “Europe”" list="dest-list">
+            <datalist id="dest-list"></datalist>
+          </label>
+          <label>When?
+            <input type="month" id="search-month">
+          </label>
+          <label>Travellers
+            <select id="search-people">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option>
+            </select>
+          </label>
+          <button type="submit" class="btn">Find trips</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="stats container" aria-label="At a glance">
+      <div><strong>40+</strong><span>destinations</span></div>
+      <div><strong>24/7</strong><span>support while you travel</span></div>
+      <div><strong>100%</strong><span>tailor-made itineraries</span></div>
+      <div><strong>0</strong><span>hidden fees</span></div>
+    </section>
+
+    <section id="destinations" class="section container">
+      <div class="section-head">
+        <h2>Popular destinations</h2>
+        <div class="filters" role="tablist">
+          <button class="chip active" data-region="all">All</button>
+          <button class="chip" data-region="asia">Asia</button>
+          <button class="chip" data-region="europe">Europe</button>
+          <button class="chip" data-region="africa">Africa</button>
+          <button class="chip" data-region="americas">Americas</button>
+          <button class="chip" data-region="oceania">Oceania</button>
+        </div>
+      </div>
+      <p class="search-note" id="search-note" hidden>Showing results for “<span id="search-term"></span>” · <button class="link" id="clear-search-2">Clear search</button></p>
+      <div class="grid dest-grid" id="dest-grid"></div>
+      <p class="empty" id="dest-empty" hidden>No destinations match your search. <button class="link" id="clear-search">Show all</button></p>
+    </section>
+
+    <section id="packages" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Curated packages</h2>
+          <p>Everything arranged: flights, stays, transfers and hand-picked experiences.</p>
+        </div>
+        <div class="grid pkg-grid" id="pkg-grid"></div>
+      </div>
+    </section>
+
+    <section id="why" class="section container">
+      <div class="section-head"><h2>Why travel with Mandiran</h2></div>
+      <div class="grid why-grid">
+        <article class="why"><span class="why-icon">🧭</span><h3>Planned around you</h3><p>Tell us how you like to travel and we build the trip from scratch, never from a template.</p></article>
+        <article class="why"><span class="why-icon">🛡️</span><h3>Protected bookings</h3><p>Flexible changes, clear cancellation terms and travel insurance options on every trip.</p></article>
+        <article class="why"><span class="why-icon">🤝</span><h3>Local experts</h3><p>Guides and partners on the ground who know the places guidebooks miss.</p></article>
+        <article class="why"><span class="why-icon">📞</span><h3>Always reachable</h3><p>One contact before, during and after your journey, any hour of the day.</p></article>
+      </div>
+    </section>
+
+    <section id="book" class="section section-alt">
+      <div class="container book-wrap">
+        <div class="book-copy">
+          <h2>Start planning your trip</h2>
+          <p>Send us a few details and a travel specialist will reply with a personalised proposal within one working day.</p>
+          <ul class="contact-list">
+            <li>✉️ hello@mandirantravel.example</li>
+            <li>📞 +00 000 000 000</li>
+            <li>🕘 Mon–Sat, 9:00–19:00</li>
+          </ul>
+          <p class="muted">Prefer to sketch the trip yourself first? Try our free <a href="planner.html">trip planner</a>.</p>
+        </div>
+        <form class="card form" id="booking-form" novalidate>
+          <div class="row">
+            <label>Full name<input name="name" required autocomplete="name"></label>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="row">
+            <label>Destination
+              <select name="destination" id="book-dest" required><option value="">Choose…</option></select>
+            </label>
+            <label>Package
+              <select name="package" id="book-pkg"><option value="">Custom trip</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Departure<input name="start" type="date" required></label>
+            <label>Return<input name="end" type="date" required></label>
+            <label>Travellers<input name="people" type="number" min="1" max="20" value="2" required></label>
+          </div>
+          <label>Anything we should know?<textarea name="notes" rows="3" placeholder="Interests, budget, special occasions…"></textarea></label>
+          <p class="estimate" id="estimate" hidden></p>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn btn-block" type="submit">Request my proposal</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark">M</span> Mandiran<span class="logo-accent">Travel</span></a>
+        <p class="muted">Journeys worth remembering.</p>
+      </div>
+      <nav>
+        <a href="#destinations">Destinations</a>
+        <a href="#packages">Packages</a>
+        <a href="planner.html">Trip planner</a>
+        <a href="#book">Contact</a>
+      </nav>
+      <p class="muted small">© <span id="year"></span> Mandiran Travel. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
