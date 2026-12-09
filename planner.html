@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Planner — Mandiran Travel</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="planner-page">
+  <header class="site-header solid">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><span class="logo-mark">M</span> Mandiran<span class="logo-accent">Travel</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html#destinations">Destinations</a></li>
+        <li><a href="index.html#packages">Packages</a></li>
+        <li><a href="planner.html" aria-current="page">Trip planner</a></li>
+        <li><a href="index.html#book" class="btn btn-small">Book now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container planner">
+    <section class="planner-head">
+      <div>
+        <p class="eyebrow">Free tool · saved in your browser</p>
+        <h1>Plan your trip</h1>
+      </div>
+      <div class="trip-meta card">
+        <label>Trip name<input id="trip-name" placeholder="Summer in Lisbon"></label>
+        <label>Start<input id="trip-start" type="date"></label>
+        <label>End<input id="trip-end" type="date"></label>
+        <p class="countdown" id="countdown"></p>
+      </div>
+    </section>
+
+    <div class="planner-grid">
+      <!-- Itinerary -->
+      <section class="card panel panel-wide">
+        <div class="panel-head">
+          <h2>🗓️ Itinerary</h2>
+          <span class="muted" id="itin-count"></span>
+        </div>
+        <form class="inline-form" id="itin-form">
+          <input type="date" name="date" required aria-label="Date">
+          <input type="time" name="time" aria-label="Time">
+          <input name="title" placeholder="Activity, e.g. Tram 28 ride" required aria-label="Activity">
+          <input name="place" placeholder="Location (optional)" aria-label="Location">
+          <button class="btn btn-small" type="submit">Add</button>
+        </form>
+        <div id="itinerary"></div>
+      </section>
+
+      <!-- Budget -->
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>💰 Budget</h2>
+          <label class="budget-total">Total budget $<input id="budget-limit" type="number" min="0" step="10" placeholder="0"></label>
+        </div>
+        <div class="meter"><div class="meter-fill" id="meter-fill"></div></div>
+        <p class="budget-summary" id="budget-summary"></p>
+        <form class="inline-form" id="expense-form">
+          <input name="label" placeholder="Expense" required aria-label="Expense">
+          <select name="cat" aria-label="Category">
+            <option>Flights</option><option>Stay</option><option>Food</option><option>Activities</option><option>Transport</option><option>Other</option>
+          </select>
+          <input name="amount" type="number" min="0" step="0.01" placeholder="$" required aria-label="Amount">
+          <button class="btn btn-small" type="submit">Add</button>
+        </form>
+        <div class="cat-bars" id="cat-bars"></div>
+        <ul class="list" id="expenses"></ul>
+      </section>
+
+      <!-- Packing -->
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>🎒 Packing list</h2>
+          <span class="muted" id="pack-count"></span>
+        </div>
+        <form class="inline-form" id="pack-form">
+          <input name="item" placeholder="Add an item" required aria-label="Item">
+          <button class="btn btn-small" type="submit">Add</button>
+        </form>
+        <div class="preset-row">
+          <span class="muted small">Quick add:</span>
+          <button class="chip" data-preset="essentials">Essentials</button>
+          <button class="chip" data-preset="beach">Beach</button>
+          <button class="chip" data-preset="cold">Cold weather</button>
+          <button class="chip" data-preset="hiking">Hiking</button>
+        </div>
+        <ul class="list checklist" id="packing"></ul>
+      </section>
+    </div>
+
+    <div class="planner-actions">
+      <button class="btn btn-ghost" id="export-btn">Download plan (.txt)</button>
+      <button class="btn btn-ghost" id="print-btn">Print</button>
+      <button class="btn btn-danger" id="reset-btn">Clear everything</button>
+      <a class="btn" href="index.html#book">Get an expert to book it</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">M</span> Mandiran<span class="logo-accent">Travel</span></a>
+      <p class="muted small">Your plan is stored only on this device.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/planner.js"></script>
+</body>
+</html>
