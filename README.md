@@ -52,6 +52,23 @@ Any Node host works (Vercel is the simplest): import the repo, set the four envi
 | Aeries | District-issued API certificate | Aeries only allows apps a **district** approves; students usually can't get a certificate on their own. Without one, use manual entry or a calendar feed. |
 | Everything else | Calendar feed (`.ics` / `webcal://`) or manual grade entry | Feeds give due dates but not whether you turned something in. |
 
+## SchoolHub connector for Claude
+
+SchoolHub is also a remote MCP server, so Claude can read your schoolwork directly.
+
+1. Sign in to SchoolHub, connect your systems, then open **Connections → Use SchoolHub in Claude** and copy your private link
+   (`https://YOUR-DOMAIN/api/mcp/<encrypted key>`).
+2. In Claude: **Settings → Connectors → Add custom connector**, name it **SchoolHub**, paste the link, leave OAuth empty.
+3. Ask Claude things like "what am I missing?" or "what's my Chemistry grade?". The SchoolHub page in Claude
+   (`artifact/index.html`) gets a working **Sync from SchoolHub** button.
+
+Tools (all read-only): `get_school_overview`, `list_grades`, `list_assignments` (filter by status/class), `list_school_emails`.
+
+The link holds your encrypted Google sign-in and connections, so anyone with it can read your school data: keep it private.
+It's a snapshot: copy a new link after connecting more systems. "Delete everything & revoke access" revokes the Google token,
+which stops Classroom and Gmail through every old link (Canvas/Aeries tokens in an old link keep working until you delete
+them in Canvas or your district revokes the certificate).
+
 ## Before opening it to the public
 
 - **Gmail `gmail.readonly` is a "restricted" Google scope.** In Testing mode it works for up to 100 test users.

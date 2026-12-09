@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SchoolHub</title>
-<meta name="claude:search" content="A student schoolwork planner: add classes with grades and assignments with due dates, see missing and upcoming work sorted by urgency, and read recent school emails from Gmail. Looks like a bright report card beside a planner page. Also called a homework tracker, grade tracker or student dashboard.">
+<meta name="claude:search" content="A student schoolwork planner: add classes with grades and assignments with due dates or sync them from a connected school account, see missing and upcoming work sorted by urgency, and read recent school emails from Gmail. Looks like a bright report card beside a planner page. Also called a homework tracker, grade tracker or student dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +74,7 @@ form.add .btn{align-self:end}
 <body>
 <header class="top"><div class="in">
   <div><h1>SchoolHub</h1><p id="hello">Your grades, homework and school email in one place.</p></div>
-  <button class="btn pri" id="sample" hidden>Load sample classes</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="sync" style="background:transparent;color:#fff;border-color:#fff8">Sync from SchoolHub</button><button class="btn pri" id="sample" hidden>Load sample classes</button></div>
 </div></header>
 
 <main class="wrap">
@@ -298,6 +298,43 @@ $("#f-cls").addEventListener("submit", (e) => {
   e.target.reset(); $("#c-name").focus();
 });
 $("#mail-refresh").addEventListener("click", loadMail);
+
+// ---- live sync through the SchoolHub connector (Canvas, Classroom, Aeries, feeds) ----
+const MAP = { missing: "missing", upcoming: "upcoming", submitted: "done", graded: "done", late: "late" };
+$("#sync").addEventListener("click", async () => {
+  const btn = $("#sync"); btn.disabled = true; btn.textContent = "Syncing…";
+  try {
+    const mcp = await claude.use("mcp");
+    if (!mcp) throw { code: "unavailable" };
+    const [g, a] = await Promise.all([
+      mcp.callTool("SchoolHub", "list_grades", {}),
+      mcp.callTool("SchoolHub", "list_assignments", { status: "all", limit: 200 }),
+    ]);
+    const gc = g?.payload?.classes ?? g?.payload?.structuredContent?.classes ?? [];
+    const ga = a?.payload?.assignments ?? a?.payload?.structuredContent?.assignments ?? [];
+    for (const c of [...classes.values()]) if (c.synced) drop("c", c.id);
+    for (const x of [...hw.values()]) if (x.synced) drop("a", x.id);
+    const byName = new Map();
+    const SRC = { canvas: "Canvas", classroom: "Google Classroom", aeries: "Aeries", ical: "Other", manual: "Other" };
+    for (const c of gc) {
+      const item = { id: "s" + uid(), synced: true, name: String(c.name ?? "Class").slice(0, 60), pct: typeof c.percent === "number" ? c.percent : null, source: SRC[c.source] || "Other", teacher: String(c.teacher ?? "").slice(0, 40) };
+      byName.set(item.name.toLowerCase(), item.id); upsert("c", item);
+    }
+    for (const x of ga) {
+      const due = x.due ? ymd(new Date(x.due)) : ymd(today());
+      const cn = String(x.courseName ?? "");
+      let classId = byName.get(cn.toLowerCase()) || [...byName.entries()].find(([n]) => n.startsWith(cn.toLowerCase()) || cn.toLowerCase().startsWith(n))?.[1] || "";
+      if (!classId && cn) { const item = { id: "s" + uid(), synced: true, name: cn.slice(0, 60), pct: null, source: SRC[x.source] || "Other", teacher: "" }; byName.set(cn.toLowerCase(), item.id); upsert("c", item); classId = item.id; }
+      upsert("a", { id: "s" + uid(), synced: true, title: String(x.title ?? "Untitled").slice(0, 120), classId, due, status: MAP[x.status] || "upcoming", created: Date.now() });
+    }
+    const probs = [...(g?.payload?.problems ?? []), ...(a?.payload?.problems ?? [])].map((p) => p.source).filter((v, i, arr) => arr.indexOf(v) === i);
+    banner(`Synced ${gc.length} classes and ${ga.length} assignments from SchoolHub.` + (probs.length ? ` Couldn't reach: ${probs.join(", ")}.` : ""));
+  } catch (e) {
+    banner(e?.code === "server_not_connected" || e?.code === "unavailable"
+      ? "SchoolHub isn't connected to Claude yet. Once the SchoolHub app is online, copy your connector link from its Connections page and add it in Claude under Settings → Connectors, named SchoolHub."
+      : "Couldn't sync from SchoolHub right now. Try again in a minute.");
+  } finally { btn.disabled = false; btn.textContent = "Sync from SchoolHub"; }
+});
 $("#sample").addEventListener("click", () => {
   const d = (n) => { const t = today(); t.setDate(t.getDate() + n); return ymd(t); };
   const c = [["Chemistry", 91.2, "Canvas", "Dr. Ray"], ["English 10", 78.4, "Google Classroom", "Mr. Park"], ["Geometry", 64, "Aeries", "Ms. Cruz"], ["Spanish II", 88, "Other", "Sra. Díaz"]]

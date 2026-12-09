@@ -2,6 +2,9 @@ import { redirect } from "next/navigation";
 import { getConnections, getSession } from "@/lib/session";
 import { DEFAULT_GMAIL_QUERY } from "@/lib/providers/gmail";
 import { Nav } from "../nav";
+import { appUrl } from "@/lib/google-auth";
+import { makeConnectorKey } from "@/lib/mcp";
+import { CopyField } from "./copy-field";
 import {
   addFeed, addManual, deleteEverything, removeAeries, removeCanvas, removeFeed, removeManual,
   saveAeries, saveCanvas, saveGmailQuery,
@@ -18,6 +21,7 @@ export default async function ConnectionsPage({
   if (!session) redirect("/");
   const conn = await getConnections();
   const { ok, error } = await searchParams;
+  const connectorUrl = `${appUrl()}/api/mcp/${await makeConnectorKey(session, conn)}`;
 
   return (
     <>
@@ -158,6 +162,24 @@ export default async function ConnectionsPage({
               <button className="btn primary" type="submit">Add class</button>
             </form>
           </Section>
+
+          <section className="card">
+            <h2><span className="status-dot" aria-hidden="true" />Use SchoolHub in Claude (connector)</h2>
+            <p className="small">
+              Add this link to Claude as a custom connector and Claude can answer questions like &quot;what&apos;s missing?&quot; or
+              &quot;what&apos;s my grade in Chemistry?&quot; using everything connected above. It also lets the SchoolHub page in Claude sync live.
+            </p>
+            <CopyField value={connectorUrl} label="Your private connector link" />
+            <ol className="small">
+              <li>In Claude, open <strong>Settings → Connectors → Add custom connector</strong>.</li>
+              <li>Name it <strong>SchoolHub</strong> (exactly) and paste the link as the URL. Leave the OAuth fields empty.</li>
+              <li>Add Canvas, Aeries or feeds above first: the link includes whatever is connected when you copy it. Copy a new one after changes.</li>
+            </ol>
+            <p className="small" style={{ color: "var(--red)" }}>
+              Treat this link like a password: anyone who has it can read your grades and school emails. To cancel every link,
+              use &quot;Delete everything &amp; revoke access&quot; below.
+            </p>
+          </section>
 
           <section className="card">
             <h2>Delete my data</h2>
